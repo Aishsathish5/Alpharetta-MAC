@@ -120,15 +120,15 @@ form button.main{background:var(--a)}
 <section id="join" class="reveal">
   <h2>Need marketing? <span class="grad">We've got you.</span></h2>
   <p>Clubs: tell us about your event or initiative.</p>
-  <form id="req">
+  <form id="req" action="https://formsubmit.co/ahsmarketingandads@gmail.com" method="POST">
+    <input type="hidden" name="_subject" value="New marketing request from the club website">
     <label>Club name<input name="Club" required></label>
     <label>Your name<input name="Contact" required></label>
-    <label>Your email<input type="email" name="Email" required></label>
+    <label>Your email<input type="email" name="email" required></label>
     <label>What do you need?<select name="Need"><option>Posters or graphics</option><option>Promo video</option><option>Social media promotion</option><option>Full campaign</option></select></label>
     <label>Event date<input type="date" name="Date"></label>
     <label>Tell us about it<textarea name="Details" rows="4" required></textarea></label>
-    <button class="btn main">Create email request</button>
-    <p id="status" role="status">This opens a ready-made email. Press send in your email app to submit it.</p>
+    <button class="btn main">Send request</button>
   </form>
 </section>
 
@@ -200,10 +200,6 @@ $('prev').onclick=()=>open_(cur-1);$('next').onclick=()=>open_(cur+1);$('close')
 $('player').onclose=()=>{$('stage').innerHTML='';$('pframe').src='about:blank';$('pvideo').pause();history.replaceState(null,'','#work')};
 const start=work.findIndex(w=>location.hash==='#watch-'+w.id);if(start>-1)open_(start);
 $('social').innerHTML=[["Instagram",INSTAGRAM],["Join our GroupMe",GROUPME]].filter(x=>x[1]).map(x=>`<a class="btn" target="_blank" rel="noopener" href="${x[1]}">${x[0]}</a>`).join('');
-$('req').onsubmit=e=>{e.preventDefault();const d=[...new FormData(e.target)];
- location.href='mailto:ahsmarketingandads@gmail.com?subject='+encodeURIComponent('Marketing request: '+d[0][1])+'&body='+encodeURIComponent(d.map(x=>x[0]+': '+x[1]).join('\n'));
- $('status').textContent="Now press send in your email app. If nothing opened, email ahsmarketingandads@gmail.com."};
-
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.05});
 document.querySelectorAll('.reveal').forEach(s=>io.observe(s));
